@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Curly Invest bouwt software voor gyms. Gym Ops is ons gym operations systeem dat processen automatiseert en je gym soepeler laat draaien.">
+  <title>Curly Invest | Gym Ops - Software voor Gyms</title>
+  <style>
+    :root {
+      --color-bg: #0f172a;
+      --color-surface: #1e293b;
+      --color-accent: #f97316;
+      --color-accent-hover: #ea580c;
+      --color-text: #f9fafb;
+      --color-muted: #9ca3af;
+      --color-border: #334155;
+      --max-width: 1140px;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.7;
+      font-size: 17px;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background-color: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--color-border);
+      z-index: 100;
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-text);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--color-accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--color-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--color-text);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 160px 0 100px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      color: var(--color-accent);
+    }
+
+    .hero .subtitle {
+      font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+      color: var(--color-muted);
+      margin-bottom: 32px;
+      font-weight: 400;
+    }
+
+    .hero .intro {
+      max-width: 680px;
+      margin: 0 auto 40px;
+      color: var(--color-muted);
+      font-size: 1.1rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--color-accent);
+      color: var(--color-bg);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--color-text);
+      border: 2px solid var(--color-border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    /* Sections */
+    section {
+      padding: 100px 0;
+    }
+
+    section:nth-child(even) {
+      background-color: var(--color-surface);
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-title span {
+      color: var(--color-accent);
+    }
+
+    .section-intro {
+      color: var(--color-muted);
+      max-width: 720px;
+      margin-bottom: 48px;
+      font-size: 1.1rem;
+    }
+
+    /* About Section */
+    .about-content {
+      max-width: 720px;
+    }
+
+    .about-content p {
+      margin-bottom: 20px;
+      color: var(--color-muted);
+    }
+
+    .about-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Feature Cards */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 32px;
+      transition: border-color 0.2s ease;
+    }
+
+    section:nth-child(even) .feature-card {
+      background-color: var(--color-surface);
+      border-color: var(--color-border);
+    }
+
+    .feature-card:hover {
+      border-color: var(--color-accent);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      background-color: rgba(249, 115, 22, 0.15);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .feature-card ul {
+      list-style: none;
+    }
+
+    .feature-card li {
+      color: var(--color-muted);
+      margin-bottom: 10px;
+      padding-left: 20px;
+      position: relative;
+      font-size: 0.95rem;
+    }
+
+    .feature-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      background-color: var(--color-accent);
+      border-radius: 50%;
+    }
+
+    .feature-card li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Target Audience */
+    .audience-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+    }
+
+    .audience-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 24px;
+      background-color: var(--color-surface);
+      border-radius: 10px;
+      border: 1px solid var(--color-border);
+    }
+
+    .audience-check {
+      width: 24px;
+      height: 24px;
+      background-color: var(--color-accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .audience-check svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--color-bg);
+      stroke-width: 3;
+    }
+
+    .audience-item p {
+      color: var(--color-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Status Section */
+    .status-content {
+      max-width: 720px;
+    }
+
+    .status-content p {
+      margin-bottom: 20px;
+      color: var(--color-muted);
+    }
+
+    .status-badge {
+      display: inline-block;
+      background-color: rgba(249, 115, 22, 0.15);
+      color: var(--color-accent);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-size: 1.75rem;
+      margin-bottom: 20px;
+    }
+
+    .contact-info p {
+      color: var(--color-muted);
+      margin-bottom: 16px;
+    }
+
+    .contact-form {
+      background-color: var(--color-surface);
+      padding: 40px;
+      border-radius: 16px;
+      border: 1px solid var(--color-border);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--color-accent);
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--color-muted);
+    }
+
+    .contact-form .btn {
+      width: 100%;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--color-border);
+      text-align: center;
+    }
+
+    footer p {
+      color: var(--color-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Mobile Navigation */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--color-text);
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .mobile-menu-btn svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background-color: var(--color-bg);
+        flex-direction: column;
+        padding: 24px;
+        gap: 16px;
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hero {
+        padding: 140px 0 80px;
+      }
+
+      section {
+        padding: 70px 0;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .contact-form {
+        padding: 28px;
+      }
+
+      .btn-group {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn {
+        width: 100%;
+        max-width: 300px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="container">
+      <a href="#" class="logo">Curly<span>Invest</span></a>
+      <button class="mobile-menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('active')" aria-label="Menu">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="#over">Over</a></li>
+        <li><a href="#gym-ops">Gym Ops</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Curly<span>Invest</span></h1>
+      <p class="subtitle">Software die gyms helpt soepeler te draaien.</p>
+      <p class="intro">
+        Wij bouwen slimme tools voor gym eigenaren. Ons eerste product, Gym Ops, automatiseert je dagelijkse processen. Van leadopvolging tot ledencontact en teamtaken. Zodat jij je kunt richten op wat echt telt: je leden.
+      </p>
+      <div class="btn-group">
+        <a href="#contact" class="btn btn-primary">Plan een kennismaking</a>
+        <a href="#gym-ops" class="btn btn-secondary">Meer over Gym Ops</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Over Curly Invest -->
+  <section id="over">
+    <div class="container">
+      <h2 class="section-title">Over Curly <span>Invest</span></h2>
+      <div class="about-content">
+        <p>
+          Curly Invest bouwt en investeert in software voor ondernemers in de fitnessbranche. We maken praktische tools die processen versimpelen en automatiseren.
+        </p>
+        <p>
+          Onze focus ligt op kwaliteit en gebruiksgemak. We ontwikkelen software die echt werkt in de dagelijkse praktijk van een gym. Geen overbodige functies, maar tools die direct waarde toevoegen.
+        </p>
+        <p>
+          Gym Ops is een van de eerste projecten binnen Curly Invest. Gebouwd vanuit echte ervaring op de werkvloer van gyms en fitnessclubs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gym Ops: wat is het? -->
+  <section id="gym-ops">
+    <div class="container">
+      <h2 class="section-title">Gym <span>Ops</span></h2>
+      <p class="section-intro">
+        Gym Ops is een compleet gym operations systeem. Het ondersteunt alle processen in je gym: van de eerste lead tot een loyaal lid. Ontwikkeld vanuit praktijkervaring en gebaseerd op echte operationele behoeftes.
+      </p>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Lead generatie en sales</h3>
+          <ul>
+            <li>Alle leads in een overzicht</li>
+            <li>Automatische opvolgflows via mail, sms of WhatsApp</li>
+            <li>Simpele sales pipeline</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💬</div>
+          <h3>Ledencontact en retentie</h3>
+          <ul>
+            <li>Automatische berichten rond mijlpalen</li>
+            <li>Signalen bij lage opkomst of uitval</li>
+            <li>Gemakkelijk contact met leden</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">✅</div>
+          <h3>Team en dagelijkse operatie</h3>
+          <ul>
+            <li>Checklists voor open, tussen en sluit</li>
+            <li>Duidelijke taken per shift</li>
+            <li>Logboek voor bijzonderheden op de vloer</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📈</div>
+          <h3>Inzicht en cijfers</h3>
+          <ul>
+            <li>Instroom en uitstroom overzicht</li>
+            <li>Opkomst per les en per lid</li>
+            <li>Alerts bij risico op opzegging</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Voor wie is Gym Ops? -->
+  <section id="voor-wie">
+    <div class="container">
+      <h2 class="section-title">Voor wie is Gym <span>Ops</span>?</h2>
+      <div class="audience-list">
+        <div class="audience-item">
+          <div class="audience-check">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <p>Voor gym eigenaren, managers, CrossFit boxen en boutique studios</p>
+        </div>
+        <div class="audience-item">
+          <div class="audience-check">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <p>Voor gyms die minder Excel en meer structuur willen</p>
+        </div>
+        <div class="audience-item">
+          <div class="audience-check">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <p>Voor teams die duidelijkheid en processen nodig hebben</p>
+        </div>
+        <div class="audience-item">
+          <div class="audience-check">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <p>Voor gyms die retentie en ledenervaring willen verbeteren</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Status & Roadmap -->
+  <section id="status">
+    <div class="container">
+      <h2 class="section-title">Status en <span>roadmap</span></h2>
+      <div class="status-content">
+        <span class="status-badge">In actieve ontwikkeling</span>
+        <p>
+          Gym Ops wordt momenteel getest in een kleine groep gyms. We bouwen samen met echte gebruikers aan een product dat aansluit bij de dagelijkse praktijk.
+        </p>
+        <p>
+          Early access is mogelijk voor gym eigenaren die willen meedenken. Jouw feedback helpt ons om Gym Ops praktisch en gebruiksvriendelijk te maken.
+        </p>
+        <p>
+          Interesse om mee te doen? Neem contact op en we plannen een kennismaking.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2 class="section-title">Laten we <span>kennismaken</span></h2>
+          <p>
+            Wil je meer weten over Curly Invest of Gym Ops? Of ben je benieuwd hoe Gym Ops jouw gym kan helpen?
+          </p>
+          <p>
+            Vul het formulier in en we nemen snel contact met je op. Geen verplichtingen, gewoon een goed gesprek over jouw gym.
+          </p>
+        </div>
+        <form class="contact-form" action="#" method="POST">
+          <div class="form-group">
+            <label for="naam">Naam</label>
+            <input type="text" id="naam" name="naam" placeholder="Jouw naam" required>
+          </div>
+          <div class="form-group">
+            <label for="gymnaam">Gymnaam</label>
+            <input type="text" id="gymnaam" name="gymnaam" placeholder="Naam van je gym">
+          </div>
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="jouw@email.nl" required>
+          </div>
+          <div class="form-group">
+            <label for="telefoon">Telefoonnummer</label>
+            <input type="tel" id="telefoon" name="telefoon" placeholder="06 12345678">
+          </div>
+          <div class="form-group">
+            <label for="uitdaging">Waar loop je nu het meest tegenaan in je gym?</label>
+            <textarea id="uitdaging" name="uitdaging" placeholder="Vertel ons over je grootste uitdaging..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Verstuur</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2024 Curly Invest. Alle rechten voorbehouden.</p>
+    </div>
+  </footer>
+</body>
+</html>
